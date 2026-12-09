@@ -1,0 +1,112 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 68px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 68px;
+  padding: 0 14px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--mantine-color-dimmed);
+  text-decoration: none;
+  transition: color 120ms;
+}
+
+.navLink:hover,
+.navLink[data-active] {
+  color: var(--mantine-color-text);
+}
+
+.navLink[data-active]::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--mantine-color-brand-filled);
+}
+
+.proLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mantine-color-brand-filled);
+  text-decoration: none;
+  background: var(--mantine-color-brand-light);
+  padding: 8px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: background 120ms;
+}
+
+.proLink:hover {
+  background: var(--mantine-color-brand-light-hover);
+}
+
+@media (max-width: 62em) {
+  .proLink {
+    display: none;
+  }
+}
+
+.main {
+  min-height: calc(100vh - 68px);
+  background: var(--app-bg);
+}
+
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--mantine-color-dimmed);
+  padding: 56px 0 28px;
+}
+
+.footerTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mantine-color-text);
+  margin-bottom: 12px;
+}
+
+.footerLink {
+  display: block;
+  color: var(--mantine-color-dimmed);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.footerLink:hover {
+  color: var(--mantine-color-brand-filled);
+}
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--mantine-color-dimmed);
+}
+
+.userButton {
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  transition: background 120ms;
+}
+
+.userButton:hover {
+  background: var(--mantine-color-default-hover);
+}

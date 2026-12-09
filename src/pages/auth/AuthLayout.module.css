@@ -1,0 +1,127 @@
+.root {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--surface);
+}
+
+/* ---------- ink panel ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 40px 64px 32px;
+  color: #0f172a;
+  background: #eef9f8;
+  border-right: 1px solid #d8f1f0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0f8f8c;
+}
+
+.headline {
+  font-weight: 750;
+  font-size: clamp(34px, 3.8vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 16px 0 0;
+  max-width: 560px;
+}
+
+.lead {
+  margin: 20px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #5b6475;
+  max-width: 460px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  max-width: 420px;
+}
+
+.features li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1px solid #cfe9e7;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.features li:last-child {
+  border-bottom: 1px solid #cfe9e7;
+}
+
+.num {
+  font-size: 13px;
+  font-weight: 600;
+  color: #14a3a0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.note {
+  font-size: 14px;
+  color: #5b6475;
+}
+
+.footer {
+  font-size: 13px;
+  color: #8a93a3;
+  white-space: nowrap;
+}
+
+/* ---------- form ---------- */
+.formSide {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 40px;
+  min-width: 0;
+}
+
+.formWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.mobileLogo {
+  display: none;
+}
+
+@media (max-width: 62em) {
+  .root {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    display: none;
+  }
+  .mobileLogo {
+    display: block;
+  }
+  .formSide {
+    padding: 20px;
+  }
+}
