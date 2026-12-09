@@ -9,6 +9,6 @@ export function useApiError() {
     if (i18n.exists(`errors.${code}`)) return t(`errors.${code}`)
     return code === 'UNKNOWN' ? t('errors.UNKNOWN') : errorMessage(e)
   }
-  const notify = (e: unknown) => notifications.show({ color: 'red', message: message(e) })
+  const notify = (e: unknown) => notifications.show({ color: 'error', message: message(e) })
   return { message, notify }
 }

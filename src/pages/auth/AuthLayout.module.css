@@ -12,9 +12,9 @@
   justify-content: space-between;
   gap: 48px;
   padding: 40px 64px 32px;
-  color: #0f172a;
-  background: #eef9f8;
-  border-right: 1px solid #d8f1f0;
+  color: var(--mantine-color-text);
+  background: var(--mantine-color-brand-light);
+  border-right: 1px solid var(--line);
 }
 
 .eyebrow {
@@ -22,7 +22,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #0f8f8c;
+  color: var(--mantine-color-brand-text);
 }
 
 .headline {
@@ -38,7 +38,7 @@
   margin: 20px 0 0;
   font-size: 17px;
   line-height: 1.6;
-  color: #5b6475;
+  color: var(--mantine-color-dimmed);
   max-width: 460px;
 }
 
@@ -54,19 +54,19 @@
   gap: 18px;
   align-items: baseline;
   padding: 11px 0;
-  border-top: 1px solid #cfe9e7;
+  border-top: 1px solid var(--line);
   font-size: 17px;
   font-weight: 600;
 }
 
 .features li:last-child {
-  border-bottom: 1px solid #cfe9e7;
+  border-bottom: 1px solid var(--line);
 }
 
 .num {
   font-size: 13px;
   font-weight: 600;
-  color: #14a3a0;
+  color: var(--mantine-color-brand-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -79,12 +79,12 @@
 
 .note {
   font-size: 14px;
-  color: #5b6475;
+  color: var(--mantine-color-dimmed);
 }
 
 .footer {
   font-size: 13px;
-  color: #8a93a3;
+  color: var(--mantine-color-dimmed);
   white-space: nowrap;
 }
 

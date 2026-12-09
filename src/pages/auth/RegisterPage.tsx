@@ -57,7 +57,7 @@ export default function RegisterPage() {
       >
         <Stack gap={18}>
           <div>
-            <Badge color="teal" variant="light" size="lg" leftSection={<IconGift size={14} />} mb="sm">
+            <Badge color="coral" variant="light" size="lg" leftSection={<IconGift size={14} />} mb="sm">
               {t('home.badge')}
             </Badge>
             <Title order={1} fz={32}>
@@ -114,7 +114,7 @@ export default function RegisterPage() {
             />
           </div>
           {register.error && (
-            <Alert color="red" variant="light">
+            <Alert color="error" variant="light">
               {message(register.error)}{' '}
               {phoneTaken && (
                 <Anchor component={Link} to="/login" fw={600} size="sm">

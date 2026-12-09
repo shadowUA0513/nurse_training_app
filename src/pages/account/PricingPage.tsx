@@ -12,7 +12,7 @@ import { useApiError } from '../../hooks/useApiError'
 import { fmtDate, fmtDateTime, fmtSum } from '../../lib/format'
 import { useIsAuthed } from '../../store/auth'
 
-const statusColor = { pending: 'gray', paid: 'green', cancelled: 'red' } as const
+const statusColor = { pending: 'gray', paid: 'success', cancelled: 'error' } as const
 
 export default function PricingPage() {
   const { t } = useTranslation()
@@ -46,7 +46,7 @@ export default function PricingPage() {
 
         {authed && sub.data && (
           <Alert
-            color={sub.data.active ? 'green' : 'gray'}
+            color={sub.data.active ? 'success' : 'gray'}
             variant="light"
             icon={<IconCircleCheck />}
             maw={720}

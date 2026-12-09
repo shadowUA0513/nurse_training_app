@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink as RouterNavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { authApi } from '../api'
 import { useAuth, useIsAuthed } from '../store/auth'
-import ColorSchemeToggle from './ColorSchemeToggle'
 import LanguageSwitch from './LanguageSwitch'
+import ColorSchemeToggle from './ColorSchemeToggle'
 import Logo from './Logo'
 import classes from './SiteLayout.module.css'
 
@@ -90,7 +90,7 @@ export default function SiteLayout() {
                       {t('nav.payments')}
                     </Menu.Item>
                     <Menu.Divider />
-                    <Menu.Item color="red" leftSection={<IconLogout size={16} />} onClick={logout}>
+                    <Menu.Item color="error" leftSection={<IconLogout size={16} />} onClick={logout}>
                       {t('nav.logout')}
                     </Menu.Item>
                   </Menu.Dropdown>

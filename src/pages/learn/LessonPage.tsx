@@ -28,7 +28,7 @@ function Blocked({ kind, blockingId }: { kind: 'paywall' | 'locked'; blockingId?
     <Container size={640} py={80}>
       <Card padding={40} ta="center">
         <Stack align="center" gap="md">
-          <ThemeIcon size={72} radius="xl" variant="light" color={kind === 'paywall' ? 'yellow' : 'gray'}>
+          <ThemeIcon size={72} radius="xl" variant="light" color={kind === 'paywall' ? 'warning' : 'gray'}>
             {kind === 'paywall' ? <IconCrown size={36} /> : <IconLock size={36} />}
           </ThemeIcon>
           <Title order={2}>{kind === 'paywall' ? t('lesson.paywallTitle') : t('lesson.lockedTitle')}</Title>
@@ -37,7 +37,7 @@ function Blocked({ kind, blockingId }: { kind: 'paywall' | 'locked'; blockingId?
           </Text>
           <Group mt="sm">
             {kind === 'paywall' ? (
-              <Button size="md" color="yellow" leftSection={<IconCrown size={16} />} component={Link} to="/pricing">
+              <Button size="md" color="warning" leftSection={<IconCrown size={16} />} component={Link} to="/pricing">
                 {t('nav.getPro')}
               </Button>
             ) : (
@@ -78,8 +78,8 @@ function LessonView({ id }: { id: string }) {
 
   const refresh = () => ['lesson', 'course', 'courses'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }))
   const announce = (r: LearningResult) => {
-    if (r.course_completed) notifications.show({ color: 'green', icon: <IconCheck />, message: t('test.courseCompleted') })
-    else if (r.lesson_completed) notifications.show({ color: 'green', icon: <IconCheck />, message: t('lesson.lessonDone') })
+    if (r.course_completed) notifications.show({ color: 'success', icon: <IconCheck />, message: t('test.courseCompleted') })
+    else if (r.lesson_completed) notifications.show({ color: 'success', icon: <IconCheck />, message: t('lesson.lessonDone') })
   }
   const complete = useMutation({
     mutationFn: () => catalogApi.complete(id),
@@ -140,12 +140,12 @@ function LessonView({ id }: { id: string }) {
           </div>
           <Group gap="xs">
             {lesson.is_free && (
-              <Badge color="teal" variant="light" size="lg">
+              <Badge color="brand" variant="light" size="lg">
                 {t('course.free')}
               </Badge>
             )}
             {lesson.completed && (
-              <Badge color="green" size="lg" leftSection={<IconCheck size={14} />}>
+              <Badge color="success" size="lg" leftSection={<IconCheck size={14} />}>
                 {t('lesson.completed')}
               </Badge>
             )}
@@ -203,7 +203,7 @@ function LessonView({ id }: { id: string }) {
                 <Card padding="lg">
                   <Stack gap="md">
                     <Group wrap="nowrap">
-                      <ThemeIcon size={44} radius="md" variant="light" color={lesson.test_passed ? 'green' : 'brand'}>
+                      <ThemeIcon size={44} radius="md" variant="light" color={lesson.test_passed ? 'success' : 'brand'}>
                         <IconClipboardCheck size={24} />
                       </ThemeIcon>
                       <div>
@@ -214,7 +214,7 @@ function LessonView({ id }: { id: string }) {
                       </div>
                     </Group>
                     {lesson.test_passed && (
-                      <Badge color="green" variant="light" size="lg" leftSection={<IconCheck size={14} />}>
+                      <Badge color="success" variant="light" size="lg" leftSection={<IconCheck size={14} />}>
                         {t('lesson.testPassed')}
                       </Badge>
                     )}

@@ -32,7 +32,7 @@
 }
 
 .option:hover {
-  border-color: var(--mantine-color-brand-5);
+  border-color: var(--mantine-color-brand-filled);
 }
 
 .option[data-checked] {

@@ -13,9 +13,9 @@ export default function QueryState({ error, onRetry }: { error?: unknown; onRetr
       </Center>
     )
   return (
-    <Alert color="red" icon={<IconAlertCircle />} title={message(error)}>
+    <Alert color="error" icon={<IconAlertCircle />} title={message(error)}>
       {onRetry && (
-        <Button size="xs" variant="light" color="red" onClick={onRetry}>
+        <Button size="xs" variant="light" color="error" onClick={onRetry}>
           {t('common.retry')}
         </Button>
       )}

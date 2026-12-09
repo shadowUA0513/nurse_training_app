@@ -57,10 +57,10 @@ export default function CertificatesPage() {
         ) : (
           <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
             {q.data.map((c) => (
-              <Card key={c.id} padding="xl" style={{ borderTop: '4px solid var(--mantine-color-teal-6)' }}>
+              <Card key={c.id} padding="xl" style={{ borderTop: '4px solid var(--mantine-color-brand-6)' }}>
                 <Stack gap="md">
                   <Group justify="space-between" align="flex-start">
-                    <ThemeIcon size={52} radius="md" variant="light" color="teal">
+                    <ThemeIcon size={52} radius="md" variant="light" color="brand">
                       <IconCertificate size={28} />
                     </ThemeIcon>
                     <Badge variant="light" size="lg" ff="monospace">

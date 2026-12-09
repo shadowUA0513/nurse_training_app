@@ -62,7 +62,7 @@ export default function LoginPage() {
             autoComplete="current-password"
           />
           {login.error && (
-            <Alert color="red" variant="light">
+            <Alert color="error" variant="light">
               {message(login.error)}
             </Alert>
           )}

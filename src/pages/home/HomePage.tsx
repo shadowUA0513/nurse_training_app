@@ -23,7 +23,7 @@ function Ticket() {
     <div className={classes.ticket}>
       <div className={classes.ticketHead}>
         <span>{t('home.ticket')}</span>
-        <Badge color="brand" variant="light">
+        <Badge color="coral" variant="light">
           {t('home.tiles.freeBadge')}
         </Badge>
       </div>

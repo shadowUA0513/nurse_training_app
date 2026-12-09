@@ -176,7 +176,7 @@ export default function BunnyPlayer({
           />
         </Group>
       )}
-      <AspectRatio ratio={16 / 9} style={{ borderRadius: 16, overflow: 'hidden', background: '#0b1418', position: 'relative' }}>
+      <AspectRatio ratio={16 / 9} style={{ borderRadius: 16, overflow: 'hidden', background: '#292640', position: 'relative' }}>
         {pb ? (
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <iframe
@@ -210,13 +210,13 @@ export default function BunnyPlayer({
         )}
       </AspectRatio>
       {pb?.is_fallback && (
-        <Alert variant="light" color="yellow" icon={<IconInfoCircle />} p="xs">
+        <Alert variant="light" color="warning" icon={<IconInfoCircle />} p="xs">
           <Text size="sm">{t('lesson.fallback')}</Text>
         </Alert>
       )}
       <Group gap="sm" wrap="nowrap">
         {watchedPct >= 90 ? (
-          <Group gap={6} c="green.7">
+          <Group gap={6} c="success.7">
             <IconCircleCheck size={18} />
             <Text size="sm" fw={600}>
               {t('lesson.videoWatched')}

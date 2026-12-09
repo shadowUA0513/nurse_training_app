@@ -28,7 +28,7 @@ export default function ProfilePage() {
     onSuccess: async (u) => {
       setUser(u)
       await setLanguage(u.language)
-      notifications.show({ color: 'green', message: t('common.saved') })
+      notifications.show({ color: 'success', message: t('common.saved') })
     },
     onError: notify,
   })
@@ -36,7 +36,7 @@ export default function ProfilePage() {
     mutationFn: () => authApi.changePassword(current, next),
     // The API ends all sessions: log in again with the new password.
     onSuccess: () => {
-      notifications.show({ color: 'green', message: t('profile.changed') })
+      notifications.show({ color: 'success', message: t('profile.changed') })
       useAuth.getState().clear()
       qc.clear()
       navigate('/login')

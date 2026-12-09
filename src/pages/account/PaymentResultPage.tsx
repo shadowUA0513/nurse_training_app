@@ -45,7 +45,7 @@ export default function PaymentResultPage() {
           </Stack>
         ) : status === 'paid' ? (
           <Stack align="center" gap="md">
-            <ThemeIcon size={72} radius="xl" color="green" variant="light">
+            <ThemeIcon size={72} radius="xl" color="success" variant="light">
               <IconCircleCheck size={40} />
             </ThemeIcon>
             <Title order={2}>{t('payment.paid')}</Title>
@@ -56,7 +56,7 @@ export default function PaymentResultPage() {
           </Stack>
         ) : (
           <Stack align="center" gap="md">
-            <ThemeIcon size={72} radius="xl" color="red" variant="light">
+            <ThemeIcon size={72} radius="xl" color="error" variant="light">
               <IconX size={40} />
             </ThemeIcon>
             <Title order={2}>{t('payment.cancelled')}</Title>

@@ -15,7 +15,7 @@ function LessonRow({ lesson, index, isNext }: { lesson: LessonCard; index: numbe
   const locked = lesson.status === 'locked' || lesson.requires_subscription
   const done = lesson.status === 'completed'
   const icon = done ? (
-    <ThemeIcon color="green" radius="xl" size={36}>
+    <ThemeIcon color="success" radius="xl" size={36}>
       <IconCheck size={18} stroke={3} />
     </ThemeIcon>
   ) : locked ? (
@@ -66,17 +66,17 @@ function LessonRow({ lesson, index, isNext }: { lesson: LessonCard; index: numbe
         </Group>
         <Group gap={6} wrap="nowrap">
           {lesson.is_free && (
-            <Badge color="teal" variant="light">
+            <Badge color="brand" variant="light">
               {t('course.free')}
             </Badge>
           )}
           {lesson.requires_subscription && (
-            <Badge color="yellow" variant="light" visibleFrom="xs">
+            <Badge color="warning" variant="light" visibleFrom="xs">
               {t('course.paid')}
             </Badge>
           )}
           {done && (
-            <Badge color="green" variant="light" visibleFrom="xs">
+            <Badge color="success" variant="light" visibleFrom="xs">
               {t('course.completed')}
             </Badge>
           )}
@@ -150,7 +150,7 @@ export default function CoursePage() {
                   size={140}
                   thickness={12}
                   roundCaps
-                  sections={[{ value: c.progress_percent, color: c.progress_percent === 100 ? 'green' : 'brand' }]}
+                  sections={[{ value: c.progress_percent, color: c.progress_percent === 100 ? 'success' : 'brand' }]}
                   label={
                     <Text fw={700} fz={28} ta="center">
                       {c.progress_percent}%
@@ -170,16 +170,16 @@ export default function CoursePage() {
                   </Button>
                 )}
                 {c.certificate_id && (
-                  <Button fullWidth variant="light" color="green" component={Link} to="/certificates" leftSection={<IconCertificate size={16} />}>
+                  <Button fullWidth variant="light" color="success" component={Link} to="/certificates" leftSection={<IconCertificate size={16} />}>
                     {t('courses.certificate')}
                   </Button>
                 )}
                 {!c.has_subscription && (
-                  <Card withBorder={false} shadow="none" bg="var(--mantine-color-yellow-light)" w="100%" padding="md">
+                  <Card withBorder={false} shadow="none" bg="var(--mantine-color-warning-light)" w="100%" padding="md">
                     <Stack gap="xs" align="center">
-                      <IconCrown color="var(--mantine-color-yellow-7)" />
+                      <IconCrown color="var(--mantine-color-warning-7)" />
                       <Text size="sm">{t('course.subBanner')}</Text>
-                      <Button size="xs" color="yellow" component={Link} to="/pricing">
+                      <Button size="xs" color="warning" component={Link} to="/pricing">
                         {t('nav.getPro')}
                       </Button>
                     </Stack>

@@ -23,7 +23,7 @@ export default function VerifyPage() {
     <Container size={640} py={64}>
       <Stack gap="xl">
         <Stack align="center" ta="center" gap="xs">
-          <ThemeIcon size={64} radius="xl" variant="light" color="teal">
+          <ThemeIcon size={64} radius="xl" variant="light" color="brand">
             <IconShieldCheck size={34} />
           </ThemeIcon>
           <Title order={1} fz={32}>
@@ -51,11 +51,11 @@ export default function VerifyPage() {
             </Button>
           </Group>
         </form>
-        {q.error && <Alert color="red">{message(q.error)}</Alert>}
+        {q.error && <Alert color="error">{message(q.error)}</Alert>}
         {q.data && (
-          <Card padding="xl" style={{ borderTop: '4px solid var(--mantine-color-green-6)' }}>
+          <Card padding="xl" style={{ borderTop: '4px solid var(--mantine-color-success-6)' }}>
             <Stack gap="md">
-              <Group gap="xs" c="green.7">
+              <Group gap="xs" c="success.7">
                 <IconShieldCheck />
                 <Text fw={700}>{t('certificates.valid')}</Text>
               </Group>

@@ -24,14 +24,14 @@ export default function CoursesPage() {
         </div>
         {sub.data &&
           (sub.data.active ? (
-            <Alert color="green" variant="light" icon={<IconCircleCheck />}>
+            <Alert color="success" variant="light" icon={<IconCircleCheck />}>
               {t('courses.subActive', { date: fmtDate(sub.data.active_until) })}
             </Alert>
           ) : (
-            <Alert color="yellow" variant="light" icon={<IconCrown />}>
+            <Alert color="warning" variant="light" icon={<IconCrown />}>
               <Group justify="space-between">
                 <Text size="sm">{t('courses.subNone')}</Text>
-                <Button size="xs" color="yellow" component={Link} to="/pricing">
+                <Button size="xs" color="warning" component={Link} to="/pricing">
                   {t('nav.getPro')}
                 </Button>
               </Group>

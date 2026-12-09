@@ -18,7 +18,7 @@ export default function CourseCardItem({ course }: { course: CourseCard }) {
               {t('courses.lessonsDone', { done: course.lessons_completed, total: course.lessons_total })}
             </Text>
             {done && (
-              <Badge color="green" variant="light">
+              <Badge color="success" variant="light">
                 {t('courses.completed')}
               </Badge>
             )}
@@ -32,7 +32,7 @@ export default function CourseCardItem({ course }: { course: CourseCard }) {
         </Stack>
         <Stack gap={12}>
           <Group gap="sm" wrap="nowrap">
-            <Progress value={course.progress_percent} size="sm" radius="xl" color={done ? 'green' : 'brand'} style={{ flex: 1 }} />
+            <Progress value={course.progress_percent} size="sm" radius="xl" color={done ? 'success' : 'brand'} style={{ flex: 1 }} />
             <Text size="sm" fw={600}>
               {course.progress_percent}%
             </Text>

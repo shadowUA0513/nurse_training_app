@@ -6,7 +6,7 @@
 }
 
 .title {
-  font-weight: 750;
+  font-weight: 650;
   font-size: clamp(36px, 5vw, 56px);
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -15,7 +15,7 @@
 }
 
 .accent {
-  color: var(--mantine-color-brand-filled);
+  color: var(--mantine-color-brand-text);
 }
 
 .lead {
@@ -116,15 +116,15 @@
 }
 
 .answer[data-right] {
-  border-color: var(--mantine-color-green-6);
-  background: var(--mantine-color-green-light);
-  color: var(--mantine-color-green-9);
+  border-color: var(--mantine-color-success-6);
+  background: var(--mantine-color-success-light);
+  color: var(--mantine-color-success-9);
 }
 
 .answer[data-wrong] {
-  border-color: var(--mantine-color-red-5);
-  background: var(--mantine-color-red-light);
-  color: var(--mantine-color-red-9);
+  border-color: var(--mantine-color-error-5);
+  background: var(--mantine-color-error-light);
+  color: var(--mantine-color-error-9);
 }
 
 .verdict {
@@ -134,12 +134,12 @@
 }
 
 .verdict[data-state='right'] {
-  color: var(--mantine-color-green-8);
+  color: var(--mantine-color-success-8);
   font-weight: 600;
 }
 
 .verdict[data-state='wrong'] {
-  color: var(--mantine-color-red-8);
+  color: var(--mantine-color-error-8);
   font-weight: 600;
 }
 
@@ -226,7 +226,7 @@
 }
 
 .h2 {
-  font-weight: 750;
+  font-weight: 650;
   font-size: clamp(28px, 3.2vw, 36px);
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -325,13 +325,13 @@
   gap: 28px;
   padding: 48px 52px;
   border-radius: 20px;
-  background: var(--mantine-color-brand-0);
-  border: 1px solid var(--mantine-color-brand-1);
+  background: var(--mantine-color-brand-light);
+  border: 1px solid var(--line);
   color: var(--mantine-color-text);
 }
 
 .ctaTitle {
-  font-weight: 750;
+  font-weight: 650;
   font-size: clamp(28px, 3.4vw, 40px);
   letter-spacing: -0.03em;
   margin: 0;

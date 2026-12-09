@@ -108,7 +108,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
         <Stack>
           {header}
           {code === 'TEST_LOCKED' || code === 'LESSON_LOCKED' || code === 'SUBSCRIPTION_REQUIRED' ? (
-            <Alert color="yellow" title={message(test.error)}>
+            <Alert color="warning" title={message(test.error)}>
               <Button mt="sm" size="xs" variant="light" component={Link} to={`/lessons/${lessonId}`} leftSection={<IconArrowLeft size={14} />}>
                 {t('test.toLesson')}
               </Button>
@@ -137,14 +137,14 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
                 size={160}
                 thickness={14}
                 roundCaps
-                sections={[{ value: result.score_percent, color: result.passed ? 'green' : 'red' }]}
+                sections={[{ value: result.score_percent, color: result.passed ? 'success' : 'error' }]}
                 label={
                   <Text fw={750} fz={34} ta="center">
                     {result.score_percent}%
                   </Text>
                 }
               />
-              <Title order={2} c={result.passed ? 'green.7' : 'red.7'}>
+              <Title order={2} c={result.passed ? 'green.7' : 'error.7'}>
                 {result.passed ? t('test.passed') : t('test.failed')}
               </Title>
               <Text>{t('test.score', { correct: result.correct_count, total: result.total_count })}</Text>
@@ -159,14 +159,14 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
                 </Text>
               )}
               {result.course_completed && (
-                <Alert color="green" icon={<IconCertificate />} w="100%" ta="left" title={t('test.courseCompleted')}>
-                  <Button size="xs" color="green" mt="xs" component={Link} to="/certificates">
+                <Alert color="success" icon={<IconCertificate />} w="100%" ta="left" title={t('test.courseCompleted')}>
+                  <Button size="xs" color="success" mt="xs" component={Link} to="/certificates">
                     {t('test.viewCertificate')}
                   </Button>
                 </Alert>
               )}
               {result.lesson_completed && !result.course_completed && (
-                <Alert color="green" icon={<IconCheck />} w="100%" ta="left">
+                <Alert color="success" icon={<IconCheck />} w="100%" ta="left">
                   {t('lesson.lessonDone')}
                 </Alert>
               )}
@@ -189,7 +189,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
           </Card>
 
           {!result.results?.length && !result.passed && (
-            <Alert color="blue" variant="light">
+            <Alert color="brand" variant="light">
               {t('test.resultsHidden')}
             </Alert>
           )}
@@ -200,7 +200,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
               return (
                 <Card key={r.question_id} padding="md">
                   <Group wrap="nowrap" align="flex-start">
-                    <ThemeIcon radius="xl" color={r.correct ? 'green' : 'red'} variant="light">
+                    <ThemeIcon radius="xl" color={r.correct ? 'success' : 'error'} variant="light">
                       {r.correct ? <IconCheck size={16} /> : <IconX size={16} />}
                     </ThemeIcon>
                     <div>
@@ -227,7 +227,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
           {header}
           <Card padding="xl" ta="center">
             <Stack align="center">
-              <ThemeIcon size={64} radius="xl" variant="light" color="orange">
+              <ThemeIcon size={64} radius="xl" variant="light" color="warning">
                 <IconClock size={32} />
               </ThemeIcon>
               <Title order={3}>{t('errors.TEST_ATTEMPTS_EXCEEDED')}</Title>
@@ -266,13 +266,13 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
             </Text>
           </div>
           {tv.passed && (
-            <Badge color="green" variant="light" size="lg">
+            <Badge color="success" variant="light" size="lg">
               {t('test.best', { n: tv.best_score })}
             </Badge>
           )}
         </Group>
         {tv.passed && (
-          <Alert color="green" variant="light" p="sm">
+          <Alert color="success" variant="light" p="sm">
             {t('test.practiceNote')}
           </Alert>
         )}
@@ -341,7 +341,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
                   {t('test.next')}
                 </Button>
               ) : (
-                <Button color="green" disabled={unanswered > 0} loading={submit.isPending} onClick={() => submit.mutate()}>
+                <Button color="success" disabled={unanswered > 0} loading={submit.isPending} onClick={() => submit.mutate()}>
                   {t('test.submit')}
                 </Button>
               )}
@@ -351,7 +351,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
                 {t('test.unanswered', { n: unanswered })}
               </Text>
             )}
-            {submit.error && <Alert color="red">{message(submit.error)}</Alert>}
+            {submit.error && <Alert color="error">{message(submit.error)}</Alert>}
             <Text size="xs" c="dimmed" visibleFrom="sm">
               {t('test.keysHint', { n: q.options.length })}
             </Text>
