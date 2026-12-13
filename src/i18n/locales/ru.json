@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "MedSestra Academy",
+    "name": "Hamshira+",
     "tagline": "Онлайн-обучение медсестёр"
   },
   "nav": {
@@ -73,7 +73,7 @@
       "certificate": "Мои сертификаты",
       "verify": "Проверка сертификата"
     },
-    "featuresTitle": "Почему MedSestra Academy",
+    "featuresTitle": "Почему Hamshira+",
     "features": [
       {
         "title": "Видео и лекции",

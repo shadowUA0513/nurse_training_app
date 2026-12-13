@@ -1,7 +1,7 @@
 import { createTheme, rem, type CSSVariablesResolver, type MantineColorsTuple } from '@mantine/core'
 
 /*
- * MedSestra Academy — Indigo + Warm Ivory (light) and a plain neutral dark mode.
+ * Hamshira+ — Indigo + Warm Ivory (light) and a plain neutral dark mode.
  *
  * Single source of truth for colors. Every page uses these via Mantine color names
  * (brand / success / error / warning / coral / gray) or the CSS variables below.

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "MedSestra Academy",
+    "name": "Hamshira+",
     "tagline": "Hamshiralar uchun onlayn ta’lim"
   },
   "nav": {
@@ -73,7 +73,7 @@
       "certificate": "Sertifikatlarim",
       "verify": "Sertifikatni tekshirish"
     },
-    "featuresTitle": "Nega MedSestra Academy",
+    "featuresTitle": "Nega Hamshira+",
     "features": [
       {
         "title": "Video va ma’ruzalar",

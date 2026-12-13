@@ -27,7 +27,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
         <div className={classes.bottom}>
           <span className={classes.note}>{t('home.hint')}</span>
-          <span className={classes.footer}>© {new Date().getFullYear()} MedSestra Academy</span>
+          <span className={classes.footer}>© {new Date().getFullYear()} Hamshira+</span>
         </div>
       </aside>
       <main className={classes.formSide}>

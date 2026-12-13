@@ -183,7 +183,7 @@ export default function SiteLayout() {
             </div>
           </SimpleGrid>
           <div className={classes.colophon}>
-            <span>© {new Date().getFullYear()} MedSestra Academy</span>
+            <span>© {new Date().getFullYear()} Hamshira+</span>
             <span>RU · UZ</span>
           </div>
         </Container>
