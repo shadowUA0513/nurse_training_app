@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Accordion, Badge, Button, Container, Grid, Group, SimpleGrid, Text } from '@mantine/core'
-import { IconArrowRight, IconCheck, IconX } from '@tabler/icons-react'
+import {
+  IconArrowRight,
+  IconCertificate,
+  IconCheck,
+  IconDeviceMobile,
+  IconLanguage,
+  IconListCheck,
+  IconListNumbers,
+  IconPlayerPlay,
+  IconX,
+} from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -10,7 +20,7 @@ import PlanCard from '../../components/PlanCard'
 import { useIsAuthed } from '../../store/auth'
 import classes from './HomePage.module.css'
 
-const pad = (n: number) => String(n).padStart(2, '0')
+const featureIcons = [IconPlayerPlay, IconListCheck, IconListNumbers, IconLanguage, IconDeviceMobile, IconCertificate]
 
 /** Sample exam question you can answer right on the landing page. */
 function Ticket() {
@@ -88,7 +98,6 @@ export default function HomePage() {
         <Container size={1160}>
           <Grid gap={64} align="center">
             <Grid.Col span={{ base: 12, md: 7 }}>
-              <div className="label">{t('auth.eyebrow')}</div>
               <h1 className={classes.title}>
                 {t('home.titleLead')} <span className={classes.accent}>{t('home.titleMark')}</span> {t('home.titleTail')}
               </h1>
@@ -116,7 +125,9 @@ export default function HomePage() {
               </dl>
             </Grid.Col>
             <Grid.Col span={{ base: 12, md: 5 }}>
-              <Ticket />
+              <div className={classes.stage}>
+                <Ticket />
+              </div>
             </Grid.Col>
           </Grid>
         </Container>
@@ -125,12 +136,11 @@ export default function HomePage() {
       {/* ---------- quick links ---------- */}
       <Container size={1160}>
         <div className={classes.quick}>
-          {quick.map((q, i) => (
+          {quick.map((q) => (
             <Link key={q.label} to={q.to} className={classes.quickItem}>
-              <span className={classes.quickNum}>{pad(i + 1)}</span>
               <span className={classes.quickLabel}>{q.label}</span>
               {q.badge && (
-                <Badge color="brand" variant="light" size="sm">
+                <Badge color="coral" variant="light" size="sm">
                   {q.badge}
                 </Badge>
               )}
@@ -167,13 +177,16 @@ export default function HomePage() {
             </Grid.Col>
             <Grid.Col span={{ base: 12, md: 8 }}>
               <div className={classes.features}>
-                {features.map((f, i) => (
+                {features.map((f, i) => {
+                  const Icon = featureIcons[i % featureIcons.length]
+                  return (
                   <div key={f.title} className={classes.feature}>
-                    <span className={classes.featureNum}>{pad(i + 1)}</span>
+                    <Icon size={26} stroke={1.7} className={classes.featureIcon} />
                     <h3 className={classes.featureTitle}>{f.title}</h3>
                     <p className={classes.featureText}>{f.text}</p>
                   </div>
-                ))}
+                  )
+                })}
               </div>
             </Grid.Col>
           </Grid>
@@ -189,7 +202,7 @@ export default function HomePage() {
           <div className={classes.steps}>
             {steps.map((s, i) => (
               <div key={s.title} className={classes.step}>
-                <span className={classes.stepNum}>{i + 1}</span>
+                <span className={classes.stepNum}>{i + 1}.</span>
                 <h3 className={classes.featureTitle}>{s.title}</h3>
                 <p className={classes.featureText}>{s.text}</p>
               </div>
@@ -258,7 +271,7 @@ export default function HomePage() {
               <h2 className={classes.ctaTitle}>{t('home.badge')}</h2>
               <p className={classes.ctaText}>{t('home.proText')}</p>
             </div>
-            <Button size="lg" component={Link} to={startTo} rightSection={<IconArrowRight size={18} />}>
+            <Button size="lg" variant="white" color="brand" component={Link} to={startTo} rightSection={<IconArrowRight size={18} />}>
               {authed ? t('home.ctaContinue') : t('home.ctaStart')}
             </Button>
           </div>

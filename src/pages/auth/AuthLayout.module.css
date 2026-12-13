@@ -13,23 +13,22 @@
   gap: 48px;
   padding: 40px 64px 32px;
   color: var(--mantine-color-text);
-  background: var(--mantine-color-brand-light);
+  background: var(--surface-2);
   border-right: 1px solid var(--line);
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--mantine-color-brand-text);
 }
 
 .headline {
-  font-weight: 750;
-  font-size: clamp(34px, 3.8vw, 50px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-family: Literata, Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   margin: 16px 0 0;
   max-width: 560px;
 }
@@ -64,10 +63,9 @@
 }
 
 .num {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--mantine-color-brand-text);
-  font-variant-numeric: tabular-nums;
+  color: var(--mantine-color-dimmed);
 }
 
 .bottom {

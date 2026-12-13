@@ -1,21 +1,21 @@
 /* ---------- hero ---------- */
 .hero {
-  padding: 72px 0 56px;
+  padding: 88px 0 72px;
   background: var(--surface);
-  border-bottom: 1px solid var(--line);
 }
 
 .title {
-  font-weight: 650;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  margin: 14px 0 0;
+  font-family: Literata, Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4.2vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
   color: var(--mantine-color-text);
 }
 
 .accent {
-  color: var(--mantine-color-brand-text);
+  color: inherit;
 }
 
 .lead {
@@ -47,11 +47,12 @@
 
 /* ---------- sample question ---------- */
 .ticket {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 24px;
-  box-shadow: var(--mantine-shadow-lg);
+  box-shadow: 0 12px 32px -12px rgba(41, 38, 64, 0.18);
 }
 
 .ticketHead {
@@ -64,10 +65,9 @@
 }
 
 .ticketQ {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 650;
   line-height: 1.4;
-  letter-spacing: -0.01em;
   margin: 14px 0 18px;
 }
 
@@ -84,7 +84,7 @@
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--surface);
   font: inherit;
   font-size: 15px;
@@ -105,14 +105,14 @@
 
 .answerKey {
   flex: none;
-  min-width: 30px;
+  min-width: 28px;
   padding: 2px 0;
-  border-radius: 6px;
+  border-radius: 4px;
   text-align: center;
   font-size: 12px;
   font-weight: 700;
   color: var(--mantine-color-dimmed);
-  background: var(--app-bg);
+  background: var(--surface-2);
 }
 
 .answer[data-right] {
@@ -147,11 +147,8 @@
 .quick {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: -1px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0 0 16px 16px;
-  overflow: hidden;
+  gap: 12px;
+  margin-top: 40px;
 }
 
 @media (max-width: 62em) {
@@ -169,28 +166,21 @@
 .quickItem {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 20px 22px;
+  gap: 10px;
+  padding: 18px 20px;
   color: var(--mantine-color-text);
   text-decoration: none;
-  border-right: 1px solid var(--line);
-  transition: background 120ms;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 120ms, background 120ms;
 }
 
-.quickItem:last-child {
-  border-right: 0;
-}
 
 .quickItem:hover {
-  background: var(--mantine-color-brand-light);
+  border-color: var(--mantine-color-brand-filled);
 }
 
-.quickNum {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mantine-color-dimmed);
-  font-variant-numeric: tabular-nums;
-}
 
 .quickLabel {
   font-weight: 600;
@@ -226,10 +216,11 @@
 }
 
 .h2 {
-  font-weight: 650;
-  font-size: clamp(28px, 3.2vw, 36px);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-family: Literata, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -257,20 +248,11 @@
   border-top: 1px solid var(--line);
 }
 
-.featureNum {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mantine-color-brand-filled);
-  margin-bottom: 8px;
-  font-variant-numeric: tabular-nums;
-}
 
 .featureTitle {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 650;
   margin: 0 0 6px;
-  letter-spacing: -0.01em;
 }
 
 .featureText {
@@ -293,21 +275,18 @@
 }
 
 .step {
-  padding: 28px;
-  border-radius: 16px;
-  background: var(--app-bg);
+  padding: 4px 0 0 20px;
+  border-left: 1px solid var(--line);
 }
 
 .stepNum {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--mantine-color-brand-filled);
+  display: block;
+  margin-bottom: 14px;
+  font-family: Literata, Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mantine-color-brand-text);
 }
 
 /* ---------- faq ---------- */
@@ -323,23 +302,46 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 28px;
-  padding: 48px 52px;
-  border-radius: 20px;
-  background: var(--mantine-color-brand-light);
-  border: 1px solid var(--line);
-  color: var(--mantine-color-text);
+  padding: 52px 56px;
+  border-radius: 14px;
+  background: var(--mantine-color-brand-filled);
+  color: #fff;
 }
 
 .ctaTitle {
-  font-weight: 650;
-  font-size: clamp(28px, 3.4vw, 40px);
-  letter-spacing: -0.03em;
+  font-family: Literata, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
 .ctaText {
   margin: 10px 0 0;
   font-size: 17px;
-  color: var(--mantine-color-dimmed);
+  color: rgba(255, 255, 255, 0.82);
   max-width: 560px;
+}
+
+/* lavender stage behind the sample ticket */
+.stage {
+  padding: 36px 32px;
+  border-radius: 16px;
+  background: var(--mantine-color-brand-light);
+}
+
+@media (max-width: 36em) {
+  .stage {
+    padding: 0;
+    background: none;
+  }
+  .cta {
+    padding: 36px 24px;
+  }
+}
+
+.featureIcon {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--mantine-color-brand-text);
 }

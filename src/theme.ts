@@ -61,7 +61,9 @@ const dark: MantineColorsTuple = [
   '#E4E4E7', '#C8C8CD', '#A1A1AA', '#71717A', '#34343A', '#2F2F34', '#2A2A2E', '#202023', '#18181B', '#121214',
 ]
 
-export const SANS = '"Golos Text", Inter, "Segoe UI", system-ui, sans-serif'
+export const SANS = '"Golos Text", "Segoe UI", system-ui, sans-serif'
+// Book serif for headings: gives the UI an editorial, made-by-hand voice instead of all-sans SaaS.
+export const SERIF = 'Literata, Georgia, "Times New Roman", serif'
 
 export const theme = createTheme({
   primaryColor: 'brand',
@@ -76,29 +78,30 @@ export const theme = createTheme({
   white: palette.card,
   black: palette.text,
   defaultRadius: 'md',
-  radius: { xs: rem(4), sm: rem(6), md: rem(10), lg: rem(14), xl: rem(20) },
+  radius: { xs: rem(3), sm: rem(4), md: rem(6), lg: rem(8), xl: rem(12) },
   fontFamily: SANS,
   headings: {
-    fontFamily: SANS,
-    fontWeight: '700',
+    fontFamily: SERIF,
+    fontWeight: '600',
     sizes: {
       h1: { fontSize: rem(36), lineHeight: '1.15' },
       h2: { fontSize: rem(26), lineHeight: '1.25' },
       h3: { fontSize: rem(20), lineHeight: '1.3' },
     },
   },
+  // Flat, paper-like: borders do the work, shadows stay barely there.
   shadows: {
-    xs: '0 1px 2px rgba(41, 38, 64, 0.04)',
-    sm: '0 1px 3px rgba(41, 38, 64, 0.06)',
-    md: '0 8px 24px -10px rgba(41, 38, 64, 0.14)',
-    lg: '0 18px 44px -18px rgba(41, 38, 64, 0.2)',
+    xs: 'none',
+    sm: '0 1px 0 rgba(41, 38, 64, 0.04)',
+    md: '0 2px 6px rgba(41, 38, 64, 0.08)',
+    lg: '0 4px 14px rgba(41, 38, 64, 0.1)',
   },
   components: {
     Card: { defaultProps: { radius: 'lg', padding: 'lg', shadow: 'xs', withBorder: true } },
     Paper: { defaultProps: { radius: 'lg' } },
     Button: { defaultProps: { radius: 'md' }, styles: { root: { fontWeight: 600 } } },
     Badge: { defaultProps: { radius: 'sm' }, styles: { root: { textTransform: 'none', fontWeight: 600 } } },
-    Title: { styles: { root: { letterSpacing: '-0.02em' } } },
+    Title: { styles: { root: { letterSpacing: '-0.01em' } } },
   },
 })
 

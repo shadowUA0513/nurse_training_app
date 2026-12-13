@@ -19,7 +19,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <ol className={classes.features}>
             {features.map((f, i) => (
               <li key={f}>
-                <span className={classes.num}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={classes.num}>{i + 1}.</span>
                 {f}
               </li>
             ))}

@@ -97,7 +97,7 @@ export default function SiteLayout() {
                 </Menu>
               ) : (
                 <Group gap="xs" wrap="nowrap">
-                  <Button variant="default" component={Link} to="/login" visibleFrom="xs">
+                  <Button variant="subtle" color="gray" component={Link} to="/login" visibleFrom="xs">
                     {t('nav.login')}
                   </Button>
                   <Button component={Link} to="/register">
@@ -105,9 +105,11 @@ export default function SiteLayout() {
                   </Button>
                 </Group>
               )}
-              <Link to="/pricing" className={classes.proLink}>
-                {t('nav.getPro')}
-              </Link>
+              {authed && (
+                <Link to="/pricing" className={classes.proLink}>
+                  {t('nav.getPro')}
+                </Link>
+              )}
               <Burger opened={opened} onClick={toggle} hiddenFrom="md" size="sm" />
             </Group>
           </Group>

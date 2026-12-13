@@ -16,10 +16,7 @@ body {
 
 /* Buttons: consistent hover / active feel */
 .mantine-Button-root {
-  transition: background-color 140ms ease, box-shadow 140ms ease, transform 80ms ease;
-}
-.mantine-Button-root[data-variant='filled']:not(:disabled):not([data-disabled]):hover {
-  box-shadow: 0 6px 16px -6px rgba(98, 87, 217, 0.45);
+  transition: background-color 120ms ease, transform 80ms ease;
 }
 .mantine-Button-root:not(:disabled):not([data-disabled]):active {
   transform: translateY(1px);
@@ -29,7 +26,7 @@ body {
 .mantine-Input-input:focus,
 .mantine-Input-input:focus-within {
   border-color: var(--mantine-color-brand-6);
-  box-shadow: 0 0 0 3px var(--mantine-color-brand-light);
+  box-shadow: none;
 }
 
 .app-main {
@@ -51,19 +48,21 @@ body {
   height: 100%;
 }
 
+/* Cards: no floating/lifting, just a quieter border shift */
 .lift {
-  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  transition: border-color 120ms ease;
 }
 .lift:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--mantine-shadow-md);
+  border-color: var(--mantine-color-brand-3);
 }
 
-/* small uppercase section label */
+/* small section label */
 .label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--mantine-color-brand-text);
+}
+h1,
+h2 {
+  font-family: Literata, Georgia, serif;
 }

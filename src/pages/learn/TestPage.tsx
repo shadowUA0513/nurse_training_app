@@ -139,7 +139,7 @@ function TestRunner({ lessonId, onRetake }: { lessonId: string; onRetake: () => 
                 roundCaps
                 sections={[{ value: result.score_percent, color: result.passed ? 'success' : 'error' }]}
                 label={
-                  <Text fw={750} fz={34} ta="center">
+                  <Text fw={600} fz={34} ta="center" ff="Literata, Georgia, serif">
                     {result.score_percent}%
                   </Text>
                 }

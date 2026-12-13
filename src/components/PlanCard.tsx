@@ -24,7 +24,7 @@ export default function PlanCard({ plan, highlight, children }: { plan: Plan; hi
           </Badge>
         </Group>
         <div>
-          <Text component="span" fz={40} fw={750} lh={1} style={{ letterSpacing: '-0.03em' }}>
+          <Text component="span" fz={40} fw={600} lh={1} ff="Literata, Georgia, serif">
             {fmtSum(plan.price_tiyin)}
           </Text>{' '}
           <Text component="span" c="dimmed" fw={500}>
