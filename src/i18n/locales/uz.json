@@ -1,0 +1,334 @@
+{
+  "app": {
+    "name": "MedSestra Academy",
+    "tagline": "Hamshiralar uchun onlayn ta’lim"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "courses": "Kurslar",
+    "certificates": "Sertifikatlar",
+    "pricing": "Tariflar",
+    "profile": "Profil",
+    "payments": "To‘lovlar",
+    "logout": "Chiqish",
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "getPro": "Obuna",
+    "verify": "Sertifikatni tekshirish"
+  },
+  "common": {
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "back": "Orqaga",
+    "retry": "Qayta urinish",
+    "open": "Ochish",
+    "sum": "so‘m",
+    "days": "kun",
+    "min": "daq",
+    "saved": "Saqlandi",
+    "close": "Yopish"
+  },
+  "home": {
+    "badge": "Birinchi dars — bepul",
+    "title": "Hamshiralar uchun klinik protokollar bo‘yicha onlayn kurslar",
+    "titleLead": "Hamshiralar uchun",
+    "titleMark": "klinik protokollar",
+    "titleTail": "bo‘yicha onlayn kurslar",
+    "meta": [
+      {
+        "k": "Tillar",
+        "v": "Русский · Oʻzbek"
+      },
+      {
+        "k": "Format",
+        "v": "Video · ma’ruza · test"
+      },
+      {
+        "k": "Natija",
+        "v": "Shaxsiy sertifikat"
+      }
+    ],
+    "ticket": "Bilet № 1",
+    "indexTitle": "Mundarija",
+    "subtitle": "Video darslar, ma’ruzalar va testlar rus va o‘zbek tillarida. O‘z tempingizda o‘qing va sertifikat oling.",
+    "ctaStart": "Bepul boshlash",
+    "ctaContinue": "O‘qishni davom ettirish",
+    "ctaPricing": "Tariflar",
+    "hint": "Telefon raqami orqali ro‘yxatdan o‘tish — 1 daqiqa",
+    "tryLabel": "Sinab ko‘ring",
+    "tryQuestion": "JSST qo‘l gigiyenasining nechta lahzasini ajratadi?",
+    "tryOptions": [
+      "3 ta lahza",
+      "5 ta lahza",
+      "7 ta lahza"
+    ],
+    "tryRight": "To‘g‘ri! JSST bo‘yicha qo‘l gigiyenasining beshta lahzasi.",
+    "tryWrong": "Noto‘g‘ri. To‘g‘ri javob — 5 ta lahza.",
+    "tryChoose": "Javobni tanlang",
+    "tryMore": "Ko‘proq savollar — darslarda",
+    "tiles": {
+      "free": "Bepul dars",
+      "freeBadge": "Bepul",
+      "courses": "Barcha kurslar",
+      "certificate": "Sertifikatlarim",
+      "verify": "Sertifikatni tekshirish"
+    },
+    "featuresTitle": "Nega MedSestra Academy",
+    "features": [
+      {
+        "title": "Video va ma’ruzalar",
+        "text": "Har bir dars uchun qisqa video va ma’ruza matni."
+      },
+      {
+        "title": "Darsdan keyin test",
+        "text": "Test video ko‘rilgandan keyin ochiladi va bilimni mustahkamlaydi."
+      },
+      {
+        "title": "Ketma-ket o‘qish",
+        "text": "Darslar tartib bilan ochiladi — muhim narsa o‘tkazib yuborilmaydi."
+      },
+      {
+        "title": "Ikki til",
+        "text": "Barcha materiallar rus va o‘zbek tillarida."
+      },
+      {
+        "title": "Istalgan qurilma",
+        "text": "Telefon, planshet yoki kompyuterda o‘qing."
+      },
+      {
+        "title": "Sertifikat",
+        "text": "Kursdan keyin tekshirish kodi bilan shaxsiy sertifikat."
+      }
+    ],
+    "howTitle": "Qanday ishlaydi",
+    "steps": [
+      {
+        "title": "Ro‘yxatdan o‘ting",
+        "text": "Telefon raqami va parol — tamom."
+      },
+      {
+        "title": "Bepul darsni o‘ting",
+        "text": "Videoni ko‘ring, ma’ruzani o‘qing va testni topshiring."
+      },
+      {
+        "title": "Obuna bo‘ling",
+        "text": "Barcha darslarni oching va sertifikat oling."
+      }
+    ],
+    "proTitle": "Obuna",
+    "proText": "Barcha darslar, testlar va sertifikat. Payme yoki Click orqali to‘lov.",
+    "proCta": "Tariflarni ko‘rish",
+    "faqTitle": "Ko‘p beriladigan savollar",
+    "faq": [
+      {
+        "q": "Nima bepul?",
+        "a": "Ro‘yxatdan o‘tgandan keyin birinchi dars bepul ochiladi: video, ma’ruza va test."
+      },
+      {
+        "q": "Obunani qanday to‘lash mumkin?",
+        "a": "Tarifni tanlang va Payme yoki Click orqali to‘lang. Obuna to‘lovdan so‘ng darhol faollashadi."
+      },
+      {
+        "q": "Nega keyingi dars yopiq?",
+        "a": "Darslar tartib bilan o‘tiladi. Video ko‘rilib, test topshirilganda dars yakunlanadi."
+      },
+      {
+        "q": "Testga nechta urinish beriladi?",
+        "a": "Bir kunda 3 ta muvaffaqiyatsiz urinishdan keyin test vaqtincha yopiladi. Topshirgandan keyin cheksiz takrorlash mumkin."
+      },
+      {
+        "q": "Sertifikatni qanday olaman?",
+        "a": "Kursning barcha darslarini yakunlang — sertifikat avtomatik beriladi. Uning haqiqiyligi kod orqali tekshiriladi."
+      }
+    ],
+    "footerText": "Hamshiralarni klinik protokollar bo‘yicha rus va o‘zbek tillarida onlayn o‘qitish.",
+    "footerLinks": "Bo‘limlar"
+  },
+  "auth": {
+    "eyebrow": "Hamshiralar uchun platforma",
+    "heroTitle": "Protokollar bo‘yicha o‘qing — qulay tempda",
+    "heroText": "Video darslar, ma’ruzalar va testlar rus va o‘zbek tillarida. Birinchi dars — bepul.",
+    "f1": "Video darslar",
+    "f2": "Testlar",
+    "f3": "Sertifikat",
+    "f4": "RU / UZ",
+    "loginTitle": "Kirish",
+    "loginSubtitle": "Telefon raqami va parol bilan kiring",
+    "registerTitle": "Ro‘yxatdan o‘tish",
+    "registerSubtitle": "Akkaunt yarating — birinchi dars bepul ochiladi",
+    "name": "Ism va familiya",
+    "namePlaceholder": "Dilnoza Karimova",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "passwordConfirm": "Parolni takrorlang",
+    "language": "O‘qish tili",
+    "loginBtn": "Kirish",
+    "registerBtn": "Ro‘yxatdan o‘tish",
+    "noAccount": "Akkauntingiz yo‘qmi?",
+    "haveAccount": "Akkauntingiz bormi?",
+    "phoneInvalid": "Raqamni to‘liq kiriting: +998 dan keyin 9 ta raqam",
+    "passwordMin": "Kamida 6 ta belgi",
+    "passwordsMismatch": "Parollar mos kelmadi",
+    "nameRequired": "Ismingizni kiriting"
+  },
+  "courses": {
+    "title": "Mening kurslarim",
+    "subtitle": "To‘xtagan joyingizdan davom eting",
+    "lessonsDone": "{{total}} tadan {{done}} ta dars",
+    "continue": "Davom ettirish",
+    "start": "Boshlash",
+    "completed": "Kurs tugallandi",
+    "certificate": "Sertifikat",
+    "empty": "Hozircha kurslar yo‘q",
+    "subActive": "Obuna {{date}} gacha faol",
+    "subNone": "Obunasiz faqat bepul dars ochiq"
+  },
+  "course": {
+    "module": "{{n}}-modul",
+    "free": "Bepul",
+    "locked": "Yopiq",
+    "completed": "O‘tildi",
+    "paid": "Obuna bilan",
+    "video": "Video",
+    "test": "Test",
+    "subBanner": "Kursning barcha darslarini ochish uchun obuna bo‘ling",
+    "progress": "Kurs progressi"
+  },
+  "lesson": {
+    "video": "Video",
+    "lecture": "Ma’ruza",
+    "test": "Dars testi",
+    "testDesc": "{{n}} ta savol · o‘tish bali {{pass}}%",
+    "startTest": "Testni topshirish",
+    "retakeTest": "Yana topshirish",
+    "testPassed": "Test topshirildi",
+    "watchToUnlock": "Test video ko‘rilgandan keyin ochiladi (90%)",
+    "watched": "{{pct}}% ko‘rildi",
+    "videoWatched": "Video ko‘rildi",
+    "markRead": "Ma’ruzani o‘qib chiqdim",
+    "completed": "Dars o‘tildi",
+    "prev": "Oldingi",
+    "next": "Keyingi dars",
+    "paywallTitle": "Dars obuna orqali ochiladi",
+    "paywallText": "Birinchi dars bepul. O‘qishni davom ettirish uchun obuna bo‘ling.",
+    "lockedTitle": "Dars hozircha yopiq",
+    "lockedText": "Darslar tartib bilan o‘tiladi. Avval oldingi darsni yakunlang.",
+    "goBlocking": "Darsga o‘tish",
+    "fallback": "Tanlangan tilda video hali yo‘q — boshqa versiya ko‘rsatildi",
+    "noVideo": "Video hozircha mavjud emas",
+    "lessonDone": "Dars yakunlandi! Keyingi dars ochildi."
+  },
+  "test": {
+    "question": "{{total}} tadan {{n}}-savol",
+    "single": "Bitta javobni tanlang",
+    "multiple": "Barcha to‘g‘ri javoblarni tanlang",
+    "prev": "Orqaga",
+    "next": "Keyingi",
+    "submit": "Javoblarni yuborish",
+    "unanswered": "Barcha savollarga javob bering ({{n}} ta javobsiz)",
+    "passPercent": "O‘tish bali: {{n}}%",
+    "attemptsLeft": "Qolgan urinishlar: {{n}}",
+    "keysHint": "F1–F{{n}} yoki 1–{{n}} — javob · ← → — savollar",
+    "resultsHidden": "To‘g‘ri javoblar faqat test muvaffaqiyatli topshirilgandan keyin ko‘rsatiladi. Ma’ruzani qayta o‘qib, yana urinib ko‘ring.",
+    "retryAt": "Yangi urinishlar {{date}} da ochiladi",
+    "passed": "Test topshirildi!",
+    "failed": "Test topshirilmadi",
+    "score": "{{total}} tadan {{correct}} ta to‘g‘ri",
+    "retake": "Yana topshirish",
+    "toLesson": "Darsga",
+    "nextLesson": "Keyingi dars",
+    "courseCompleted": "Tabriklaymiz! Kurs tugallandi.",
+    "viewCertificate": "Sertifikatim",
+    "practiceNote": "Test allaqachon topshirilgan — mashq uchun o‘tishingiz mumkin",
+    "correct": "To‘g‘ri",
+    "wrong": "Noto‘g‘ri",
+    "history": "Urinishlarim",
+    "best": "Eng yaxshi natija: {{n}}%"
+  },
+  "pricing": {
+    "title": "Tariflar",
+    "subtitle": "Barcha darslar, testlar va sertifikatga to‘liq kirish",
+    "perDays": "{{n}} kunlik kirish",
+    "buy": "To‘lash",
+    "payWith": "To‘lov usuli",
+    "active": "Obuna {{date}} gacha faol",
+    "extendNote": "Yangi muddat joriy muddat tugagandan keyin boshlanadi.",
+    "none": "Faol obuna yo‘q",
+    "history": "To‘lovlar tarixi",
+    "number": "№",
+    "amount": "Summa",
+    "status": "Holat",
+    "date": "Sana",
+    "loginToBuy": "Obuna bo‘lish uchun tizimga kiring",
+    "includes": [
+      "Barcha darslar va ma’ruzalar",
+      "Rus va o‘zbek tilidagi videolar",
+      "Har bir darsdan keyin test",
+      "Shaxsiy sertifikat"
+    ],
+    "redirecting": "To‘lov sahifasiga o‘tilmoqda…",
+    "statuses": {
+      "pending": "Kutilmoqda",
+      "paid": "To‘langan",
+      "cancelled": "Bekor qilingan"
+    },
+    "noPlans": "Tariflar tez orada qo‘shiladi"
+  },
+  "payment": {
+    "title": "To‘lov",
+    "pending": "To‘lov tekshirilmoqda…",
+    "paid": "To‘lov o‘tdi! Obuna faol.",
+    "cancelled": "To‘lov bekor qilindi",
+    "toCourses": "Kurslarga o‘tish",
+    "tryAgain": "Qayta urinish"
+  },
+  "certificates": {
+    "title": "Sertifikatlarim",
+    "empty": "Hozircha sertifikat yo‘q. Sertifikat olish uchun kursni yakunlang.",
+    "download": "PDF yuklab olish",
+    "code": "Kod",
+    "issued": "{{date}} da berilgan",
+    "verifyTitle": "Sertifikatni tekshirish",
+    "verifySubtitle": "Sertifikat kodini kiriting, masalan K7Q2-M9XR-4TPA",
+    "verifyBtn": "Tekshirish",
+    "valid": "Sertifikat haqiqiy",
+    "holder": "Egasi",
+    "course": "Kurs"
+  },
+  "profile": {
+    "title": "Profil",
+    "personal": "Shaxsiy ma’lumotlar",
+    "email": "E-mail",
+    "language": "Til",
+    "password": "Parolni o‘zgartirish",
+    "current": "Joriy parol",
+    "new": "Yangi parol",
+    "change": "Parolni o‘zgartirish",
+    "changed": "Parol o‘zgartirildi. Yangi parol bilan kiring."
+  },
+  "errors": {
+    "NETWORK": "Server bilan aloqa yo‘q",
+    "UNKNOWN": "Nimadir xato ketdi",
+    "VALIDATION_ERROR": "Ma’lumotlarni tekshiring",
+    "INVALID_CREDENTIALS": "Telefon yoki parol noto‘g‘ri",
+    "USER_BLOCKED": "Akkaunt bloklangan. Administratorga murojaat qiling",
+    "TOO_MANY_ATTEMPTS": "Urinishlar juda ko‘p. 15 daqiqadan keyin urinib ko‘ring",
+    "PHONE_TAKEN": "Bu raqam allaqachon ro‘yxatdan o‘tgan",
+    "EMAIL_TAKEN": "Bu e-mail allaqachon ishlatilgan",
+    "WRONG_PASSWORD": "Joriy parol noto‘g‘ri",
+    "UNAUTHORIZED": "Tizimga kiring",
+    "SUBSCRIPTION_REQUIRED": "Obuna kerak",
+    "LESSON_LOCKED": "Avval oldingi darsni yakunlang",
+    "TEST_LOCKED": "Test video ko‘rilgandan keyin ochiladi",
+    "TEST_ATTEMPTS_EXCEEDED": "Urinishlar tugadi, keyinroq urinib ko‘ring",
+    "LESSON_REQUIREMENTS_NOT_MET": "Avval dars talablarini bajaring",
+    "VIDEO_NOT_AVAILABLE": "Video hozircha mavjud emas",
+    "COURSE_NOT_FOUND": "Kurs topilmadi",
+    "LESSON_NOT_FOUND": "Dars topilmadi",
+    "TEST_NOT_FOUND": "Test topilmadi",
+    "PLAN_NOT_FOUND": "Tarif topilmadi",
+    "PROVIDER_DISABLED": "Bu to‘lov usuli vaqtincha ishlamayapti",
+    "PAYMENT_NOT_FOUND": "To‘lov topilmadi",
+    "CERTIFICATE_NOT_FOUND": "Bunday kodli sertifikat topilmadi"
+  }
+}

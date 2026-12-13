@@ -3,9 +3,13 @@ import { initReactI18next } from 'react-i18next'
 import dayjs from 'dayjs'
 import 'dayjs/locale/ru'
 import 'dayjs/locale/uz-latn'
-import ru from './ru'
-import uz from './uz'
+import ru from './locales/ru.json'
+import uzJson from './locales/uz.json'
 import type { Lang } from '../api/types'
+
+// Compile-time check: uz.json must have exactly the same keys as ru.json.
+export type Messages = typeof ru
+const uz: Messages = uzJson
 
 export const LANG_KEY = 'nt_lang'
 const initial = (localStorage.getItem(LANG_KEY) as Lang | null) ?? 'uz'

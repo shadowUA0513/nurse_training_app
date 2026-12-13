@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA: send every unknown path to index.html so React Router handles it (e.g. /courses/1 on refresh).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
