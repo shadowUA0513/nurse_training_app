@@ -192,7 +192,10 @@
     "video": "Video",
     "test": "Test",
     "subBanner": "Kursning barcha darslarini ochish uchun obuna bo‘ling",
-    "progress": "Kurs progressi"
+    "progress": "Kurs progressi",
+    "lessonsCount": "{{n}} ta dars",
+    "more": "Batafsil",
+    "less": "Yig‘ish"
   },
   "lesson": {
     "video": "Video",

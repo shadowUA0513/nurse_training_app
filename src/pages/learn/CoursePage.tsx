@@ -1,13 +1,15 @@
-import { Anchor, Badge, Breadcrumbs, Button, Card, Container, Grid, Group, Progress, RingProgress, Stack, Text, ThemeIcon, Title } from '@mantine/core'
+import { useState } from 'react'
+import { Anchor, Badge, Breadcrumbs, Button, Card, Container, Grid, Group, Progress, RingProgress, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core'
 import { IconCertificate, IconCheck, IconClipboardCheck, IconCrown, IconLock, IconPlayerPlay, IconVideo } from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { catalogApi } from '../../api'
-import type { LessonCard } from '../../api/types'
+import type { LessonCard, ModuleView } from '../../api/types'
 import QueryState from '../../components/QueryState'
 import { useL10n } from '../../hooks/useL10n'
 import { fmtDuration } from '../../lib/format'
+import classes from './CoursePage.module.css'
 
 function LessonRow({ lesson, index, isNext }: { lesson: LessonCard; index: number; isNext: boolean }) {
   const { t } = useTranslation()
@@ -15,74 +17,102 @@ function LessonRow({ lesson, index, isNext }: { lesson: LessonCard; index: numbe
   const locked = lesson.status === 'locked' || lesson.requires_subscription
   const done = lesson.status === 'completed'
   const icon = done ? (
-    <ThemeIcon color="success" radius="xl" size={36}>
-      <IconCheck size={18} stroke={3} />
+    <ThemeIcon color="success" radius="xl" size={32}>
+      <IconCheck size={16} stroke={3} />
     </ThemeIcon>
   ) : locked ? (
-    <ThemeIcon color="gray" variant="light" radius="xl" size={36}>
-      {lesson.requires_subscription ? <IconCrown size={18} /> : <IconLock size={18} />}
+    <ThemeIcon color="gray" variant="light" radius="xl" size={32}>
+      {lesson.requires_subscription ? <IconCrown size={16} /> : <IconLock size={16} />}
     </ThemeIcon>
   ) : (
-    <ThemeIcon radius="xl" size={36} variant={isNext ? 'filled' : 'light'}>
-      <IconPlayerPlay size={16} />
+    <ThemeIcon radius="xl" size={32} variant={isNext ? 'filled' : 'light'}>
+      <IconPlayerPlay size={14} />
     </ThemeIcon>
   )
   return (
-    <Card
-      component={Link}
-      to={`/lessons/${lesson.id}`}
-      padding="md"
-      className="lift"
-      shadow={isNext ? 'md' : 'xs'}
-      style={isNext ? { borderColor: 'var(--mantine-color-brand-filled)' } : undefined}
-    >
-      <Group wrap="nowrap" justify="space-between">
-        <Group wrap="nowrap" gap="md">
-          {icon}
-          <div>
-            <Text size="xs" c="dimmed" fw={600}>
-              {index}
-            </Text>
-            <Text fw={600} c={locked ? 'dimmed' : undefined} lh={1.3}>
-              {l(lesson.title)}
-            </Text>
-            <Group gap={12} mt={4}>
-              {lesson.has_video && (
-                <Group gap={4} c="dimmed">
-                  <IconVideo size={14} />
-                  <Text size="xs">
-                    {lesson.duration_sec ? `${fmtDuration(lesson.duration_sec)} ${t('common.min')}` : t('course.video')}
-                  </Text>
-                </Group>
-              )}
-              {lesson.has_test && (
-                <Group gap={4} c={lesson.test_passed ? 'green.7' : 'dimmed'}>
-                  <IconClipboardCheck size={14} />
-                  <Text size="xs">{t('course.test')}</Text>
-                </Group>
-              )}
+    <Link to={`/lessons/${lesson.id}`} className={classes.lesson} data-next={isNext || undefined} data-locked={locked || undefined}>
+      <span className={classes.lessonNum}>{index}</span>
+      {icon}
+      <div className={classes.lessonBody}>
+        <Text fw={600} c={locked ? 'dimmed' : undefined} lh={1.35}>
+          {l(lesson.title)}
+        </Text>
+        <Group gap={12} mt={3}>
+          {lesson.has_video && (
+            <Group gap={4} c="dimmed">
+              <IconVideo size={14} />
+              <Text size="xs">
+                {lesson.duration_sec ? `${fmtDuration(lesson.duration_sec)} ${t('common.min')}` : t('course.video')}
+              </Text>
             </Group>
-          </div>
-        </Group>
-        <Group gap={6} wrap="nowrap">
-          {lesson.is_free && (
-            <Badge color="brand" variant="light">
-              {t('course.free')}
-            </Badge>
           )}
-          {lesson.requires_subscription && (
-            <Badge color="warning" variant="light" visibleFrom="xs">
-              {t('course.paid')}
-            </Badge>
-          )}
-          {done && (
-            <Badge color="success" variant="light" visibleFrom="xs">
-              {t('course.completed')}
-            </Badge>
+          {lesson.has_test && (
+            <Group gap={4} c={lesson.test_passed ? 'success.7' : 'dimmed'}>
+              <IconClipboardCheck size={14} />
+              <Text size="xs">{t('course.test')}</Text>
+            </Group>
           )}
         </Group>
+      </div>
+      <Group gap={6} wrap="nowrap">
+        {lesson.is_free && (
+          <Badge color="coral" variant="light">
+            {t('course.free')}
+          </Badge>
+        )}
+        {lesson.requires_subscription && (
+          <Badge color="warning" variant="light" visibleFrom="xs">
+            {t('course.paid')}
+          </Badge>
+        )}
+        {done && (
+          <Badge color="success" variant="light" visibleFrom="xs">
+            {t('course.completed')}
+          </Badge>
+        )}
       </Group>
-    </Card>
+    </Link>
+  )
+}
+
+function ModuleBlock({ module: m, number, firstIndex, nextLessonId }: { module: ModuleView; number: number; firstIndex: number; nextLessonId?: string }) {
+  const { t } = useTranslation()
+  const { l } = useL10n()
+  const [open, setOpen] = useState(false)
+  const done = m.lessons.filter((x) => x.status === 'completed').length
+  const desc = l(m.description)
+  return (
+    <section className={classes.module}>
+      <header className={classes.moduleHead}>
+        <span className={classes.moduleNum}>{number}</span>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <Text size="sm" c="dimmed" fw={500}>
+            {t('course.module', { n: number })} · {t('course.lessonsCount', { n: m.lessons.length })}
+            {done > 0 && ` · ${done}/${m.lessons.length}`}
+          </Text>
+          <Title order={3} mt={2}>
+            {l(m.title)}
+          </Title>
+          {desc && (
+            <>
+              <Text size="sm" c="dimmed" mt={8} lh={1.6} lineClamp={open ? undefined : 2}>
+                {desc}
+              </Text>
+              {desc.length > 160 && (
+                <UnstyledButton className={classes.more} onClick={() => setOpen((v) => !v)}>
+                  {open ? t('course.less') : t('course.more')}
+                </UnstyledButton>
+              )}
+            </>
+          )}
+        </div>
+      </header>
+      <div>
+        {m.lessons.map((lesson, i) => (
+          <LessonRow key={lesson.id} lesson={lesson} index={firstIndex + i} isNext={lesson.id === nextLessonId} />
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -99,7 +129,8 @@ export default function CoursePage() {
     )
   }
   const c = q.data
-  let n = 0
+  // Lessons are numbered across the whole course: module 2 continues where module 1 ended.
+  const starts = c.modules.map((_, i) => 1 + c.modules.slice(0, i).reduce((sum, m) => sum + m.lessons.length, 0))
 
   return (
     <Container size={1200} py={40}>
@@ -121,24 +152,7 @@ export default function CoursePage() {
                 </Text>
               </div>
               {c.modules.map((m, mi) => (
-                <Stack key={m.id} gap="sm">
-                  <div>
-                    <Text size="xs" fw={700} c="brand" tt="uppercase" style={{ letterSpacing: '0.06em' }}>
-                      {t('course.module', { n: mi + 1 })}
-                    </Text>
-                    <Text fw={700} fz={20}>
-                      {l(m.title)}
-                    </Text>
-                    {l(m.description) && (
-                      <Text size="sm" c="dimmed">
-                        {l(m.description)}
-                      </Text>
-                    )}
-                  </div>
-                  {m.lessons.map((lesson) => (
-                    <LessonRow key={lesson.id} lesson={lesson} index={++n} isNext={lesson.id === c.next_lesson_id} />
-                  ))}
-                </Stack>
+                <ModuleBlock key={m.id} module={m} number={mi + 1} firstIndex={starts[mi]} nextLessonId={c.next_lesson_id} />
               ))}
             </Stack>
           </Grid.Col>
